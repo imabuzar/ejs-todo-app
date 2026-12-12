@@ -1,0 +1,65 @@
+<%- include('partials/header', { pageTitle: 'All Tasks' }) %>
+
+<main class="tasks-main">
+  <h1>All Tasks</h1>
+
+    <form action="/tasks" method="GET" class="search">
+      <input type="search" name="q" placeholder="Search through title or description" value="<%= q %>" required>
+      <div>
+        <button type="submit" class="btn">Search</button>
+        
+        <% if (q) { %>
+          <a href="/tasks">Clear</a>
+        <% } %>
+      </div>
+    </form>
+
+  <% if (tasks.length === 0) { %>
+    <p>No tasks found!</p> 
+  <% } else { %>
+
+  <div class="tasks">
+    <% tasks.forEach((task) => { %>
+
+      <div class="task-card">
+        <h3 class="task-title"><%= task.title %></h3>
+        <p class="task-description"><%= task.description %></p>
+        <time class="task-created" datetime="<%= new Date(task.createdAt).toISOString() %>">
+          <%= new Date(task.createdAt).toLocaleString('en-US', { 
+            dateStyle: 'medium', 
+            timeStyle: 'short',
+          }) %>
+        </time>
+
+        <div class="card-footer">
+          <div class="badges">
+            <p class="badge priority-<%= task.priority %>"><%= task.priority.charAt(0).toUpperCase() + task.priority.slice(1) %></p>
+            <p class="badge <%= task.completed ? 'task-completed' : 'task-pending' %>"><%= task.completed ? 'Completed' : 'Pending' %></p>
+          </div>
+          <div class="task-actions">
+            <form action="/tasks/<%= task.id %>?_method=PUT" method="POST">
+              <input type="hidden" name="completed" value="<%= task.completed ? '' : 'on' %>">
+              <button type="submit" class="check-task-btn">
+                <img src="/icons/check.svg" alt="check">
+              </button>
+            </form>
+            <a href="/tasks/<%= task.id %>/edit" class="edit-task-btn">
+              <img src="/icons/pencil.svg" alt="edit">
+            </a>
+            <form action="/tasks/<%= task.id %>?_method=DELETE" method="POST">
+              <button type="submit" class="delete-task-btn">
+                <img src="/icons/trash.svg" alt="delete">
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    <% }); %>
+  </div>
+
+  <% } %>
+
+</main>
+
+<%- include('partials/footer') %>

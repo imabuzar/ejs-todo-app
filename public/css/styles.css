@@ -1,0 +1,258 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: white;
+}
+
+main {
+  padding: 1rem;
+
+  @media only screen and (min-width: 1000px) {
+    padding: 3rem;
+  }
+}
+
+h1 {
+  margin-bottom: 2rem;
+}
+
+form {
+  max-width: 420px;
+}
+
+form .item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 1.5rem 0;
+}
+
+form .item label {
+  font-weight: bold;
+}
+
+form input,
+form .item textarea,
+form .item select {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.4rem;
+  border: 1px solid #b8b8b8;
+}
+
+form .item textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.btn {
+  width: max-content;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: #292929;
+  color: #e3e3e3;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  transition: opacity 0.3s ease-out;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+/* ------------------------ header ------------------------ */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: black;
+  color: white;
+
+  @media only screen and (min-width: 1000px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+  }
+}
+
+header .logo {
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+header .logo a {
+  text-decoration: none;
+  color: white;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+nav ul li {
+  list-style: none;
+  border: 1px solid #202020;
+  border-radius: 8px;
+}
+
+nav ul li a {
+  display: inline-block;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.8rem;
+  text-decoration: none;
+  color: #e3e2e2;
+}
+
+.link-active {
+  background-color: #272727;
+  border-color: #494949;
+}
+
+/* ------------------------ Home Page ------------------------ */
+.home-main ul li {
+  list-style: none;
+  margin: 0.4rem;
+}
+
+/* ------------------------ Task Page ------------------------ */
+
+.tasks-main > p {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.tasks-main .search {
+  margin-bottom: 2rem;
+}
+
+.tasks-main .search input {
+  width: 100%;
+}
+
+.tasks-main .search div {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tasks-main .search div a {
+  color: black;
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media only screen and (min-width: 1000px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.task-card {
+  border: 1px solid #e1e1e1;
+  border-radius: 0.8rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.task-description {
+  margin-bottom: 0.5rem;
+  /* color: #545454; */
+}
+
+.task-created {
+  margin-bottom: 1rem;
+  color: #545454;
+  text-decoration: underline dashed;
+  font-size: 0.9rem;
+}
+
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-card .badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.badge {
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.priority-low {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.priority-medium {
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.priority-high {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.task-completed {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.task-pending {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.delete-task-btn,
+.edit-task-btn,
+.check-task-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.edit-task-btn {
+  text-decoration: none;
+}
