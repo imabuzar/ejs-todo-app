@@ -7,7 +7,6 @@ import pages from "./routes/pages.js";
 const app = express();
 
 const PORT = process.env.PORT || 3000;
-const HOST = process.env.HOST || "localhost";
 const PUBLIC_PATH = path.resolve(import.meta.dirname, "..", "public");
 
 // Settings
@@ -26,6 +25,6 @@ app.use("/", pages);
 // Database connection
 await connectDB();
 
-app.listen(PORT, HOST, () => {
-  console.log(`Server running on http://${HOST}:${PORT}`);
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
 });
